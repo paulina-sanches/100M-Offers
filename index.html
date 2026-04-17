@@ -1,0 +1,2194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RealUp Partnership — Propuesta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --dark-blue: #01213D;
+    --lapis-lazuli: #204A7C;
+    --lake-blue: #628DBF;
+    --seasalt: #F9F9F9;
+    --tiffany-blue: #9CF0E2;
+    --pistachio: #B0F87D;
+    --tangerine: #FFAF8D;
+    --persian-pink: #FF8ED2;
+
+    --font-display: 'Schibsted Grotesk', sans-serif;
+    --font-body: 'Onest', sans-serif;
+
+    --s-1: 8px;
+    --s-2: 16px;
+    --s-3: 24px;
+    --s-4: 32px;
+    --s-5: 48px;
+    --s-6: 64px;
+    --s-7: 96px;
+    --s-8: 128px;
+    --s-9: 192px;
+
+    --pad-v: 128px;
+    --pad-h: 96px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--dark-blue);
+    background: var(--seasalt);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-variant-numeric: tabular-nums;
+    overflow-x: hidden;
+  }
+
+  .grain-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.07;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    z-index: 1;
+  }
+
+  .progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--persian-pink), var(--tiffany-blue));
+    z-index: 200;
+    width: 0;
+    transition: width 0.1s ease;
+  }
+
+  .meta-header {
+    position: fixed;
+    top: var(--s-4);
+    left: var(--pad-h);
+    right: var(--pad-h);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 50;
+    font-family: var(--font-body);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    pointer-events: none;
+    mix-blend-mode: difference;
+    color: #e5e5e5;
+  }
+
+  .meta-header .logo-mini {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: -0.02em;
+  }
+
+  .meta-header .meta-info {
+    text-align: right;
+    opacity: 0.8;
+  }
+
+  .nav-dots {
+    position: fixed;
+    right: var(--s-4);
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-2);
+    z-index: 100;
+  }
+
+  .nav-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.25;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.65, 0, 0.35, 1);
+    border: none;
+    padding: 0;
+    position: relative;
+  }
+
+  .nav-dot::before {
+    content: attr(data-num);
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    opacity: 0;
+    white-space: nowrap;
+    transition: opacity 0.3s ease;
+    color: currentColor;
+  }
+
+  .nav-dot:hover { opacity: 0.7; }
+  .nav-dot:hover::before { opacity: 1; }
+  .nav-dot.active {
+    opacity: 1;
+    transform: scale(1.5);
+    background: var(--persian-pink);
+  }
+  .nav-dot.active::before { opacity: 1; }
+
+  .nav-dark { color: var(--dark-blue); }
+  .nav-light { color: var(--seasalt); }
+
+  section {
+    min-height: 100vh;
+    padding: var(--pad-v) var(--pad-h);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .section-meta {
+    position: absolute;
+    top: var(--s-7);
+    left: var(--pad-h);
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    opacity: 0.55;
+    z-index: 5;
+  }
+
+  .section-meta .num {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+  }
+
+  .section-meta .divider {
+    width: 32px;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.4;
+  }
+
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    opacity: 0.5;
+    z-index: 0;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-stagger > * {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .reveal-stagger.visible > *:nth-child(1) { transition-delay: 0.05s; opacity: 1; transform: translateY(0); }
+  .reveal-stagger.visible > *:nth-child(2) { transition-delay: 0.15s; opacity: 1; transform: translateY(0); }
+  .reveal-stagger.visible > *:nth-child(3) { transition-delay: 0.25s; opacity: 1; transform: translateY(0); }
+  .reveal-stagger.visible > *:nth-child(4) { transition-delay: 0.35s; opacity: 1; transform: translateY(0); }
+  .reveal-stagger.visible > *:nth-child(5) { transition-delay: 0.45s; opacity: 1; transform: translateY(0); }
+  .reveal-stagger.visible > *:nth-child(6) { transition-delay: 0.55s; opacity: 1; transform: translateY(0); }
+  .reveal-stagger.visible > *:nth-child(7) { transition-delay: 0.65s; opacity: 1; transform: translateY(0); }
+  .reveal-stagger.visible > *:nth-child(8) { transition-delay: 0.75s; opacity: 1; transform: translateY(0); }
+  .reveal-stagger.visible > *:nth-child(9) { transition-delay: 0.85s; opacity: 1; transform: translateY(0); }
+
+  /* HERO */
+  .hero {
+    background: var(--dark-blue);
+    color: var(--seasalt);
+    justify-content: space-between;
+    min-height: 100vh;
+  }
+
+  .hero .blob-1 {
+    background: var(--persian-pink);
+    width: 600px; height: 600px;
+    top: 20%; right: -200px;
+    opacity: 0.3;
+  }
+
+  .hero .blob-2 {
+    background: var(--tiffany-blue);
+    width: 500px; height: 500px;
+    bottom: -100px; left: -150px;
+    opacity: 0.2;
+  }
+
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: auto;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-logo {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 24px;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-logo .up-text { color: var(--persian-pink); }
+
+  .hero-meta {
+    font-family: var(--font-body);
+    font-size: 12px;
+    opacity: 0.6;
+    text-align: right;
+    letter-spacing: 0.15em;
+    line-height: 1.8;
+  }
+
+  .hero-main {
+    margin: var(--s-7) 0;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    color: var(--tiffany-blue);
+    margin-bottom: var(--s-5);
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+  }
+
+  .hero-eyebrow::before {
+    content: "";
+    width: 40px;
+    height: 1px;
+    background: var(--tiffany-blue);
+  }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(80px, 12vw, 200px);
+    line-height: 0.88;
+    letter-spacing: -0.04em;
+    margin-bottom: var(--s-5);
+  }
+
+  .hero h1 .highlight {
+    background: linear-gradient(135deg, var(--persian-pink), var(--tangerine));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+  }
+
+  .hero-sub {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(22px, 2.6vw, 36px);
+    line-height: 1.25;
+    max-width: 900px;
+    margin-bottom: var(--s-5);
+    opacity: 0.95;
+  }
+
+  .hero-sub .soft { opacity: 0.55; }
+
+  .hero-description {
+    font-family: var(--font-body);
+    font-size: 17px;
+    max-width: 560px;
+    opacity: 0.65;
+    line-height: 1.6;
+  }
+
+  .hero-uppy {
+    position: absolute;
+    right: var(--pad-h);
+    top: 38%;
+    width: 140px;
+    z-index: 2;
+    opacity: 0.85;
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  .hero-logos {
+    display: flex;
+    gap: var(--s-6);
+    flex-wrap: wrap;
+    align-items: center;
+    padding-top: var(--s-5);
+    border-top: 1px solid rgba(249, 249, 249, 0.12);
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-logos-label {
+    font-size: 11px;
+    opacity: 0.45;
+    letter-spacing: 0.2em;
+    font-weight: 600;
+  }
+
+  .logo-placeholder {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 16px;
+    opacity: 0.55;
+    letter-spacing: -0.01em;
+  }
+
+  /* PROBLEMA */
+  .problema {
+    background: var(--seasalt);
+    color: var(--dark-blue);
+  }
+
+  .problema .blob-1 {
+    background: var(--pistachio);
+    width: 400px; height: 400px;
+    top: 10%; right: -100px;
+    opacity: 0.25;
+  }
+
+  .problema h2 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(40px, 6vw, 96px);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    max-width: 1300px;
+    margin-bottom: var(--s-7);
+    position: relative;
+    z-index: 2;
+  }
+
+  .problema h2 .accent {
+    color: var(--lapis-lazuli);
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .pain-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--s-5);
+    max-width: 1400px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .pain-card {
+    padding: var(--s-5) 0;
+    border-top: 1px solid var(--dark-blue);
+    display: flex;
+    gap: var(--s-4);
+    align-items: flex-start;
+  }
+
+  .pain-icon-wrap {
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.4s ease;
+  }
+
+  .pain-card:nth-child(1) .pain-icon-wrap { background: var(--tangerine); }
+  .pain-card:nth-child(2) .pain-icon-wrap { background: var(--tiffany-blue); }
+  .pain-card:nth-child(3) .pain-icon-wrap { background: var(--pistachio); }
+  .pain-card:nth-child(4) .pain-icon-wrap { background: var(--persian-pink); }
+
+  .pain-card .icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .pain-content { flex: 1; }
+
+  .pain-number {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 11px;
+    color: var(--lake-blue);
+    margin-bottom: var(--s-3);
+    letter-spacing: 0.2em;
+  }
+
+  .pain-card h3 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 26px;
+    line-height: 1.2;
+    margin-bottom: var(--s-2);
+    letter-spacing: -0.01em;
+  }
+
+  .pain-card p {
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--lapis-lazuli);
+  }
+
+  /* PROPUESTA */
+  .propuesta {
+    background: var(--dark-blue);
+    color: var(--seasalt);
+    text-align: center;
+    align-items: center;
+  }
+
+  .propuesta .blob-1 {
+    background: var(--tiffany-blue);
+    width: 700px; height: 700px;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.15;
+  }
+
+  .propuesta .blob-2 {
+    background: var(--persian-pink);
+    width: 400px; height: 400px;
+    bottom: 10%; left: 10%;
+    opacity: 0.2;
+  }
+
+  .propuesta .blob-3 {
+    background: var(--pistachio);
+    width: 350px; height: 350px;
+    top: 15%; right: 10%;
+    opacity: 0.15;
+  }
+
+  .propuesta h2 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(40px, 5vw, 80px);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: var(--s-7);
+    max-width: 1100px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .equation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s-4);
+    margin-bottom: var(--s-6);
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 2;
+  }
+
+  .eq-item {
+    text-align: center;
+    min-width: 240px;
+  }
+
+  .eq-number {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(72px, 10vw, 160px);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    margin-bottom: var(--s-2);
+  }
+
+  .eq-item:nth-child(1) .eq-number { color: var(--tiffany-blue); }
+  .eq-item:nth-child(3) .eq-number { color: var(--pistachio); }
+  .eq-item:nth-child(5) .eq-number {
+    font-size: clamp(90px, 13vw, 200px);
+    background: linear-gradient(135deg, var(--persian-pink), var(--tangerine));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+  }
+
+  .eq-label {
+    font-family: var(--font-body);
+    font-size: 14px;
+    opacity: 0.7;
+    max-width: 220px;
+    margin: 0 auto;
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+  }
+
+  .eq-sign {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(48px, 6vw, 96px);
+    opacity: 0.35;
+    align-self: center;
+  }
+
+  .propuesta-footer {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-style: italic;
+    font-size: clamp(18px, 2vw, 24px);
+    max-width: 800px;
+    opacity: 0.85;
+    line-height: 1.45;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* COMO FUNCIONA */
+  .como-funciona {
+    background: var(--seasalt);
+    color: var(--dark-blue);
+  }
+
+  .como-funciona h2 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(40px, 5vw, 80px);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: var(--s-7);
+    max-width: 1000px;
+  }
+
+  .steps {
+    display: flex;
+    flex-direction: column;
+    max-width: 1400px;
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: 120px 80px 1fr;
+    gap: var(--s-5);
+    padding: var(--s-5) 0;
+    border-top: 1px solid rgba(1, 33, 61, 0.15);
+    align-items: flex-start;
+    transition: all 0.4s ease;
+  }
+
+  .step:last-child { border-bottom: 1px solid rgba(1, 33, 61, 0.15); }
+
+  .step:hover { padding-left: var(--s-3); }
+
+  .step-number {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 96px;
+    line-height: 0.85;
+    letter-spacing: -0.04em;
+    color: var(--lake-blue);
+    font-feature-settings: "tnum";
+  }
+
+  .step-icon-wrap {
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--dark-blue);
+    margin-top: var(--s-2);
+  }
+
+  .step-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .step-content h3 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 32px;
+    margin-bottom: var(--s-2);
+    letter-spacing: -0.015em;
+  }
+
+  .step-content p {
+    font-family: var(--font-body);
+    font-size: 17px;
+    color: var(--lapis-lazuli);
+    line-height: 1.5;
+    max-width: 800px;
+  }
+
+  .como-funciona-footer {
+    margin-top: var(--s-6);
+    padding: var(--s-4) var(--s-5);
+    background: var(--dark-blue);
+    color: var(--tiffany-blue);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 20px;
+    text-align: left;
+    border-radius: 4px;
+    max-width: 700px;
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+  }
+
+  .como-funciona-footer svg {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+
+  /* VALOR */
+  .valor {
+    background: var(--seasalt);
+    color: var(--dark-blue);
+  }
+
+  .valor h2 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(36px, 4.5vw, 64px);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    margin-bottom: var(--s-6);
+    max-width: 1100px;
+  }
+
+  .value-stack {
+    max-width: 1200px;
+    margin-bottom: var(--s-7);
+  }
+
+  .value-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--s-5);
+    padding: var(--s-3) 0;
+    border-top: 1px solid rgba(1, 33, 61, 0.1);
+    align-items: center;
+    transition: all 0.3s ease;
+  }
+
+  .value-row:hover { padding-left: var(--s-2); }
+
+  .value-row:last-of-type {
+    border-bottom: 1px solid rgba(1, 33, 61, 0.1);
+  }
+
+  .value-row.total {
+    border-top: 2px solid var(--dark-blue);
+    border-bottom: 2px solid var(--dark-blue);
+    padding: var(--s-4) 0;
+    margin-top: var(--s-1);
+  }
+
+  .value-desc {
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.4;
+  }
+
+  .value-desc strong {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--dark-blue);
+    font-size: 17px;
+  }
+
+  .value-amount {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 22px;
+    color: var(--lapis-lazuli);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .value-row.total .value-desc {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 28px;
+    color: var(--dark-blue);
+    letter-spacing: -0.015em;
+  }
+
+  .value-row.total .value-amount {
+    font-size: 44px;
+    background: linear-gradient(135deg, var(--persian-pink), var(--tangerine));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.02em;
+  }
+
+  .pricing-title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(36px, 4vw, 56px);
+    margin-bottom: var(--s-5);
+    letter-spacing: -0.02em;
+  }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s-4);
+    max-width: 1200px;
+    margin-bottom: var(--s-5);
+  }
+
+  .pricing-card {
+    padding: var(--s-6);
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pricing-card.monthly {
+    background: var(--seasalt);
+    border: 2px solid rgba(1, 33, 61, 0.15);
+  }
+
+  .pricing-card.annual {
+    background: var(--dark-blue);
+    color: var(--seasalt);
+  }
+
+  .pricing-card.annual::before {
+    content: "";
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 300px; height: 300px;
+    background: var(--persian-pink);
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.3;
+  }
+
+  .pricing-badge {
+    position: absolute;
+    top: var(--s-4);
+    right: var(--s-4);
+    background: var(--persian-pink);
+    color: var(--dark-blue);
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    padding: 6px 14px;
+    border-radius: 20px;
+    z-index: 2;
+  }
+
+  .pricing-type {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    margin-bottom: var(--s-3);
+    opacity: 0.6;
+    position: relative;
+    z-index: 2;
+  }
+
+  .pricing-amount {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(56px, 6vw, 88px);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    margin-bottom: var(--s-1);
+    font-variant-numeric: tabular-nums;
+    position: relative;
+    z-index: 2;
+  }
+
+  .pricing-amount .currency {
+    font-size: 0.4em;
+    font-weight: 700;
+    vertical-align: super;
+    margin-right: 2px;
+    opacity: 0.7;
+  }
+
+  .pricing-amount .period {
+    font-size: 0.25em;
+    font-weight: 500;
+    opacity: 0.6;
+    letter-spacing: 0;
+  }
+
+  .pricing-total {
+    font-family: var(--font-body);
+    font-size: 15px;
+    margin-bottom: var(--s-4);
+    opacity: 0.7;
+    position: relative;
+    z-index: 2;
+  }
+
+  .pricing-features {
+    list-style: none;
+    padding-top: var(--s-3);
+    border-top: 1px solid rgba(255,255,255,0.12);
+    position: relative;
+    z-index: 2;
+  }
+
+  .pricing-card.monthly .pricing-features {
+    border-top-color: rgba(1, 33, 61, 0.12);
+  }
+
+  .pricing-features li {
+    font-family: var(--font-body);
+    font-size: 15px;
+    padding: var(--s-1) 0;
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+  }
+
+  .pricing-features li svg.check {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    stroke: var(--persian-pink);
+    stroke-width: 2.5;
+  }
+
+  .pricing-card.monthly .pricing-features li svg.check {
+    stroke: var(--lake-blue);
+  }
+
+  .pricing-note {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(16px, 1.6vw, 20px);
+    color: var(--lapis-lazuli);
+    max-width: 800px;
+    line-height: 1.45;
+    padding: var(--s-2) 0;
+    border-left: 3px solid var(--persian-pink);
+    padding-left: var(--s-3);
+  }
+
+  /* BONUSES */
+  .bonuses {
+    background: var(--lapis-lazuli);
+    color: var(--seasalt);
+  }
+
+  .bonuses .blob-1 {
+    background: var(--pistachio);
+    width: 500px; height: 500px;
+    top: -100px; right: -150px;
+    opacity: 0.2;
+  }
+
+  .bonuses h2 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(36px, 4.5vw, 64px);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    margin-bottom: var(--s-6);
+    max-width: 1200px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .bonuses h2 .highlight {
+    background: linear-gradient(135deg, var(--tiffany-blue), var(--pistachio));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .bonus-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--s-3);
+    max-width: 1400px;
+    margin-bottom: var(--s-5);
+    position: relative;
+    z-index: 2;
+  }
+
+  .bonus-card {
+    padding: var(--s-5);
+    background: rgba(249, 249, 249, 0.04);
+    border: 1px solid rgba(249, 249, 249, 0.12);
+    border-radius: 12px;
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+  }
+
+  .bonus-card:hover {
+    background: rgba(249, 249, 249, 0.08);
+    transform: translateY(-6px);
+    border-color: var(--persian-pink);
+  }
+
+  .bonus-icon-wrap {
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: var(--s-4);
+    border-radius: 14px;
+  }
+
+  .bonus-card:nth-child(1) .bonus-icon-wrap { background: linear-gradient(135deg, var(--tangerine), var(--persian-pink)); }
+  .bonus-card:nth-child(2) .bonus-icon-wrap { background: linear-gradient(135deg, var(--tiffany-blue), var(--pistachio)); }
+  .bonus-card:nth-child(3) .bonus-icon-wrap { background: linear-gradient(135deg, var(--pistachio), var(--tiffany-blue)); }
+  .bonus-card:nth-child(4) .bonus-icon-wrap { background: linear-gradient(135deg, var(--persian-pink), var(--tangerine)); }
+
+  .bonus-icon {
+    width: 26px;
+    height: 26px;
+  }
+
+  .bonus-label {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--tiffany-blue);
+    margin-bottom: var(--s-2);
+  }
+
+  .bonus-card h3 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 26px;
+    margin-bottom: var(--s-2);
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
+
+  .bonus-card p {
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.55;
+    opacity: 0.85;
+    margin-bottom: var(--s-3);
+  }
+
+  .bonus-value {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 17px;
+    color: var(--tiffany-blue);
+    letter-spacing: -0.01em;
+  }
+
+  .bonus-total {
+    padding: var(--s-5);
+    background: var(--dark-blue);
+    border-radius: 12px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 22px;
+    text-align: center;
+    max-width: 900px;
+    position: relative;
+    z-index: 2;
+    overflow: hidden;
+  }
+
+  .bonus-total::before {
+    content: "";
+    position: absolute;
+    bottom: -100px; left: -100px;
+    width: 300px; height: 300px;
+    background: var(--persian-pink);
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.3;
+  }
+
+  .bonus-total-inner {
+    position: relative;
+    z-index: 2;
+  }
+
+  .bonus-total strong {
+    background: linear-gradient(135deg, var(--persian-pink), var(--tangerine));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 32px;
+  }
+
+  .bonus-total .small {
+    display: block;
+    font-size: 13px;
+    font-family: var(--font-body);
+    font-weight: 400;
+    opacity: 0.7;
+    margin-top: var(--s-1);
+    letter-spacing: 0.05em;
+  }
+
+  /* GARANTIAS */
+  .garantias {
+    background: var(--seasalt);
+    color: var(--dark-blue);
+  }
+
+  .garantias .blob-1 {
+    background: var(--tiffany-blue);
+    width: 400px; height: 400px;
+    bottom: -100px; right: -100px;
+    opacity: 0.2;
+  }
+
+  .garantias h2 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(40px, 5.5vw, 88px);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    margin-bottom: var(--s-2);
+    max-width: 1000px;
+  }
+
+  .garantias-sub {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-style: italic;
+    font-size: clamp(20px, 2vw, 28px);
+    color: var(--lapis-lazuli);
+    margin-bottom: var(--s-7);
+    max-width: 800px;
+  }
+
+  .garantias-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--s-4);
+    max-width: 1400px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .garantia-card {
+    padding: var(--s-6) var(--s-5);
+    background: var(--seasalt);
+    border: 2px solid var(--dark-blue);
+    border-radius: 12px;
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .garantia-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 48px -12px rgba(1, 33, 61, 0.2);
+  }
+
+  .garantia-shield {
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    margin-bottom: var(--s-4);
+  }
+
+  .garantia-card:nth-child(1) .garantia-shield { background: var(--persian-pink); }
+  .garantia-card:nth-child(2) .garantia-shield { background: var(--tiffany-blue); }
+  .garantia-card:nth-child(3) .garantia-shield { background: var(--pistachio); }
+
+  .garantia-shield svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .garantia-card h3 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 26px;
+    margin-bottom: var(--s-2);
+    letter-spacing: -0.015em;
+  }
+
+  .garantia-card p {
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--lapis-lazuli);
+  }
+
+  /* SOCIAL PROOF */
+  .social-proof {
+    background: var(--dark-blue);
+    color: var(--seasalt);
+  }
+
+  .social-proof .blob-1 {
+    background: var(--tangerine);
+    width: 500px; height: 500px;
+    top: 20%; left: -150px;
+    opacity: 0.15;
+  }
+
+  .social-proof h2 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(40px, 5vw, 80px);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: var(--s-7);
+    max-width: 1100px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .numbers-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--s-6);
+    margin-bottom: var(--s-8);
+    padding-bottom: var(--s-7);
+    border-bottom: 1px solid rgba(249, 249, 249, 0.12);
+    max-width: 1400px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .big-number {
+    text-align: left;
+    position: relative;
+  }
+
+  .big-number .num {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(64px, 8vw, 128px);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    margin-bottom: var(--s-2);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .big-number:nth-child(1) .num { color: var(--tiffany-blue); }
+  .big-number:nth-child(2) .num { color: var(--pistachio); }
+  .big-number:nth-child(3) .num { color: var(--persian-pink); }
+
+  .big-number .label {
+    font-family: var(--font-body);
+    font-size: 16px;
+    opacity: 0.75;
+    line-height: 1.4;
+    max-width: 280px;
+    margin-bottom: var(--s-3);
+  }
+
+  .big-number .viz {
+    height: 40px;
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    opacity: 0.6;
+  }
+
+  .viz-bar {
+    flex: 1;
+    background: currentColor;
+    border-radius: 2px 2px 0 0;
+    max-width: 12px;
+  }
+
+  .case-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s-4);
+    max-width: 1400px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .case {
+    padding: var(--s-5);
+    background: rgba(249, 249, 249, 0.04);
+    border-radius: 12px;
+    border-left: 3px solid var(--persian-pink);
+    transition: all 0.4s ease;
+  }
+
+  .case:hover {
+    background: rgba(249, 249, 249, 0.07);
+  }
+
+  .case:nth-child(2) { border-left-color: var(--tiffany-blue); }
+
+  .case-category {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--tangerine);
+    margin-bottom: var(--s-3);
+  }
+
+  .case h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 22px;
+    line-height: 1.3;
+    margin-bottom: var(--s-3);
+    letter-spacing: -0.01em;
+  }
+
+  .case-metrics {
+    display: flex;
+    gap: var(--s-4);
+    margin-bottom: var(--s-3);
+    flex-wrap: wrap;
+    padding: var(--s-2) 0;
+    border-top: 1px solid rgba(249, 249, 249, 0.1);
+    border-bottom: 1px solid rgba(249, 249, 249, 0.1);
+  }
+
+  .metric {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: -0.015em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .metric span {
+    display: block;
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 10px;
+    opacity: 0.55;
+    margin-bottom: 4px;
+    letter-spacing: 0.15em;
+  }
+
+  .case blockquote {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 17px;
+    line-height: 1.4;
+    padding-top: var(--s-2);
+  }
+
+  .case blockquote cite {
+    display: block;
+    font-style: normal;
+    font-size: 12px;
+    font-family: var(--font-body);
+    opacity: 0.55;
+    margin-top: var(--s-2);
+    letter-spacing: 0.15em;
+    font-weight: 500;
+  }
+
+  /* CTA */
+  .cta {
+    background: var(--seasalt);
+    color: var(--dark-blue);
+    text-align: left;
+    overflow: visible;
+  }
+
+  .cta .blob-1 {
+    background: var(--persian-pink);
+    width: 500px; height: 500px;
+    top: 10%; right: -100px;
+    opacity: 0.25;
+  }
+
+  .cta .blob-2 {
+    background: var(--tiffany-blue);
+    width: 400px; height: 400px;
+    bottom: 20%; left: 30%;
+    opacity: 0.15;
+  }
+
+  .cta h2 {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(72px, 12vw, 200px);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    margin-bottom: var(--s-5);
+    position: relative;
+    z-index: 2;
+  }
+
+  .cta h2 .highlight {
+    font-style: italic;
+    font-weight: 400;
+    background: linear-gradient(135deg, var(--persian-pink), var(--tangerine));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .cta-description {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(20px, 2vw, 26px);
+    line-height: 1.4;
+    max-width: 800px;
+    margin-bottom: var(--s-5);
+    color: var(--lapis-lazuli);
+    position: relative;
+    z-index: 2;
+  }
+
+  .cta-list {
+    list-style: none;
+    margin-bottom: var(--s-7);
+    max-width: 800px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .cta-list li {
+    font-family: var(--font-body);
+    font-size: 17px;
+    padding: var(--s-2) 0;
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+  }
+
+  .cta-list li .bullet {
+    width: 24px;
+    height: 2px;
+    background: var(--persian-pink);
+    flex-shrink: 0;
+  }
+
+  .cta-button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    background: var(--dark-blue);
+    color: var(--seasalt);
+    padding: var(--s-3) var(--s-5);
+    border-radius: 100px;
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: -0.01em;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    border: none;
+    cursor: pointer;
+    position: relative;
+    z-index: 2;
+    overflow: hidden;
+  }
+
+  .cta-button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--persian-pink), var(--tangerine));
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .cta-button > * {
+    position: relative;
+    z-index: 2;
+  }
+
+  .cta-button:hover::before { opacity: 1; }
+
+  .cta-button:hover {
+    color: var(--dark-blue);
+    transform: translateX(8px);
+  }
+
+  .cta-button .arrow-wrap {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.4s ease;
+  }
+
+  .cta-button:hover .arrow-wrap { transform: translateX(6px); }
+
+  .cta-fine {
+    margin-top: var(--s-4);
+    font-family: var(--font-body);
+    font-style: italic;
+    font-size: 15px;
+    color: var(--lake-blue);
+    position: relative;
+    z-index: 2;
+  }
+
+  .cta-footer {
+    margin-top: var(--s-9);
+    padding-top: var(--s-5);
+    border-top: 1px solid rgba(1, 33, 61, 0.15);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    font-family: var(--font-body);
+    font-size: 13px;
+    color: var(--lapis-lazuli);
+    position: relative;
+    z-index: 2;
+    flex-wrap: wrap;
+    gap: var(--s-4);
+  }
+
+  .footer-brand {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 24px;
+    letter-spacing: -0.02em;
+    color: var(--dark-blue);
+    margin-bottom: var(--s-1);
+  }
+
+  .footer-brand .up { color: var(--persian-pink); }
+
+  /* RESPONSIVE */
+  @media (max-width: 1024px) {
+    :root {
+      --pad-v: 80px;
+      --pad-h: 48px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    :root {
+      --pad-v: 64px;
+      --pad-h: 24px;
+    }
+    .pain-grid, .bonus-grid, .numbers-grid, .case-grid, .garantias-grid, .pricing-grid {
+      grid-template-columns: 1fr;
+    }
+    .step { grid-template-columns: 1fr; gap: var(--s-2); }
+    .step-number { font-size: 56px; }
+    .nav-dots { display: none; }
+    .equation { flex-direction: column; gap: var(--s-3); }
+    .eq-sign { transform: rotate(90deg); }
+    .hero-top { flex-direction: column; gap: var(--s-3); align-items: flex-start; }
+    .hero-uppy { display: none; }
+    .cta-footer { flex-direction: column; align-items: flex-start; }
+    .meta-header { display: none; }
+    .section-meta { top: var(--s-5); }
+  }
+
+  @media print {
+    .nav-dots, .progress-bar, .meta-header { display: none; }
+    section { min-height: auto; page-break-inside: avoid; }
+    .blob { display: none; }
+    .grain-overlay { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SVG ICON LIBRARY -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="icon-friction" viewBox="0 0 24 24" fill="none" stroke="#01213D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="3"/>
+      <path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/>
+    </symbol>
+    <symbol id="icon-payments" viewBox="0 0 24 24" fill="none" stroke="#01213D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="6" width="20" height="12" rx="2"/>
+      <path d="M2 10h20M6 14h4"/>
+    </symbol>
+    <symbol id="icon-data" viewBox="0 0 24 24" fill="none" stroke="#01213D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 3v18h18"/>
+      <path d="M7 14l4-4 4 4 5-5"/>
+    </symbol>
+    <symbol id="icon-risk" viewBox="0 0 24 24" fill="none" stroke="#01213D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 2 2 20h20L12 2z"/>
+      <path d="M12 10v4M12 17v.5"/>
+    </symbol>
+    <symbol id="icon-brief" viewBox="0 0 24 24" fill="none" stroke="#F9F9F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+      <path d="M14 2v6h6M8 13h8M8 17h5"/>
+    </symbol>
+    <symbol id="icon-matching" viewBox="0 0 24 24" fill="none" stroke="#F9F9F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="7"/>
+      <path d="m21 21-4.3-4.3"/>
+    </symbol>
+    <symbol id="icon-execution" viewBox="0 0 24 24" fill="none" stroke="#F9F9F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 12h14M12 5l7 7-7 7"/>
+    </symbol>
+    <symbol id="icon-amplify" viewBox="0 0 24 24" fill="none" stroke="#F9F9F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 12c0-5 4-9 9-9s9 4 9 9"/>
+      <path d="M7 12c0-3 2-5 5-5s5 2 5 5"/>
+      <circle cx="12" cy="12" r="1.5" fill="#F9F9F9"/>
+    </symbol>
+    <symbol id="icon-report" viewBox="0 0 24 24" fill="none" stroke="#F9F9F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="18" height="18" rx="2"/>
+      <path d="M7 14l3-3 3 3 4-4"/>
+    </symbol>
+    <symbol id="icon-audit" viewBox="0 0 24 24" fill="none" stroke="#01213D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="4" width="18" height="16" rx="2"/>
+      <path d="M7 9h10M7 13h10M7 17h6"/>
+    </symbol>
+    <symbol id="icon-library" viewBox="0 0 24 24" fill="none" stroke="#01213D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="7" height="7"/>
+      <rect x="14" y="3" width="7" height="7"/>
+      <rect x="3" y="14" width="7" height="7"/>
+      <rect x="14" y="14" width="7" height="7"/>
+    </symbol>
+    <symbol id="icon-lock" viewBox="0 0 24 24" fill="none" stroke="#01213D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="4" y="10" width="16" height="11" rx="2"/>
+      <path d="M8 10V6a4 4 0 0 1 8 0v4"/>
+    </symbol>
+    <symbol id="icon-session" viewBox="0 0 24 24" fill="none" stroke="#01213D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+    </symbol>
+    <symbol id="icon-shield-reach" viewBox="0 0 24 24" fill="none" stroke="#01213D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      <path d="M9 12l2 2 4-4"/>
+    </symbol>
+    <symbol id="icon-shield-speed" viewBox="0 0 24 24" fill="none" stroke="#01213D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>
+    </symbol>
+    <symbol id="icon-shield-perf" viewBox="0 0 24 24" fill="none" stroke="#01213D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/>
+      <circle cx="12" cy="12" r="5"/>
+      <circle cx="12" cy="12" r="1.5" fill="#01213D"/>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 6 9 17l-5-5"/>
+    </symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24" fill="none" stroke="#9CF0E2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/>
+      <path d="M12 6v6l4 2"/>
+    </symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 12h14M12 5l7 7-7 7"/>
+    </symbol>
+    <symbol id="uppy" viewBox="0 0 100 140">
+      <path d="M50 10 L85 55 L65 55 L65 130 L35 130 L35 55 L15 55 Z"
+            fill="#FF8ED2" stroke="#01213D" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="42" cy="35" r="3.5" fill="#01213D"/>
+      <circle cx="58" cy="35" r="3.5" fill="#01213D"/>
+      <path d="M42 45 Q50 50 58 45" stroke="#01213D" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<div class="meta-header">
+  <div class="logo-mini">Real<span style="color: var(--persian-pink);">Up</span></div>
+  <div class="meta-info">Q2 2026 · Confidencial</div>
+</div>
+
+<nav class="nav-dots nav-light">
+  <button class="nav-dot active" data-target="hero" data-num="01"></button>
+  <button class="nav-dot" data-target="problema" data-num="02"></button>
+  <button class="nav-dot" data-target="propuesta" data-num="03"></button>
+  <button class="nav-dot" data-target="como-funciona" data-num="04"></button>
+  <button class="nav-dot" data-target="valor" data-num="05"></button>
+  <button class="nav-dot" data-target="bonuses" data-num="06"></button>
+  <button class="nav-dot" data-target="garantias" data-num="07"></button>
+  <button class="nav-dot" data-target="social-proof" data-num="08"></button>
+  <button class="nav-dot" data-target="cta" data-num="09"></button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="grain-overlay"></div>
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+
+  <div class="hero-top reveal">
+    <div class="hero-logo">Real<span class="up-text">Up</span></div>
+    <div class="hero-meta">Partnership Program<br>Propuesta · Q2 2026</div>
+  </div>
+
+  <div class="hero-main reveal-stagger">
+    <div class="hero-eyebrow">real strategy · real growth · real acceleration</div>
+    <h1>
+      Llega a<br>
+      <span class="highlight">5M+</span> personas<br>
+      al año.
+    </h1>
+    <p class="hero-sub">
+      Reach garantizado. Campañas ilimitadas.<br>
+      <span class="soft">Cero gestión.</span>
+    </p>
+    <p class="hero-description">
+      Partnership anual para marcas que invierten +$150K/año en influencer marketing en LATAM y US Hispanic.
+    </p>
+  </div>
+
+  <div class="hero-uppy">
+    <svg viewBox="0 0 100 140"><use href="#uppy"/></svg>
+  </div>
+
+  <div class="hero-logos reveal">
+    <div class="hero-logos-label">clientes enterprise activos</div>
+    <div class="logo-placeholder">Cliente 01</div>
+    <div class="logo-placeholder">Cliente 02</div>
+    <div class="logo-placeholder">Cliente 03</div>
+    <div class="logo-placeholder">Cliente 04</div>
+    <div class="logo-placeholder">+31 marcas</div>
+  </div>
+</section>
+
+<!-- PROBLEMA -->
+<section class="problema" id="problema">
+  <div class="blob blob-1"></div>
+  <div class="section-meta">
+    <span class="num">02 / 09</span>
+    <span class="divider"></span>
+    <span>el contexto</span>
+  </div>
+
+  <h2 class="reveal">
+    Si inviertes +$150K al año<br>
+    en creadores, <span class="accent">ya lo sabes:</span>
+  </h2>
+
+  <div class="pain-grid reveal-stagger">
+    <div class="pain-card">
+      <div class="pain-icon-wrap"><svg class="icon"><use href="#icon-friction"/></svg></div>
+      <div class="pain-content">
+        <div class="pain-number">01 / fricción operativa</div>
+        <h3>Cada campaña empieza de cero.</h3>
+        <p>Brief, cotizaciones, negociación, pagos, reporting. Tu equipo se agota gestionando lo que debería ser estratégico.</p>
+      </div>
+    </div>
+
+    <div class="pain-card">
+      <div class="pain-icon-wrap"><svg class="icon"><use href="#icon-payments"/></svg></div>
+      <div class="pain-content">
+        <div class="pain-number">02 / payments</div>
+        <h3>Pagar cross-border es un infierno.</h3>
+        <p>FX, facturas en 5 países, retenciones, tiempos. Contabilidad te odia cada trimestre.</p>
+      </div>
+    </div>
+
+    <div class="pain-card">
+      <div class="pain-icon-wrap"><svg class="icon"><use href="#icon-data"/></svg></div>
+      <div class="pain-content">
+        <div class="pain-number">03 / data</div>
+        <h3>No tienes data comparable.</h3>
+        <p>¿Tu CPR está bien? ¿Mal? ¿Comparado con quién? Cada agencia te muestra sus números a su manera.</p>
+      </div>
+    </div>
+
+    <div class="pain-card">
+      <div class="pain-icon-wrap"><svg class="icon"><use href="#icon-risk"/></svg></div>
+      <div class="pain-content">
+        <div class="pain-number">04 / riesgo</div>
+        <h3>Pagas por proyecto, no por resultado.</h3>
+        <p>Si la campaña no performa, pagas igual. No hay piel en el juego del otro lado.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROPUESTA -->
+<section class="propuesta" id="propuesta">
+  <div class="grain-overlay"></div>
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <div class="section-meta" style="color: var(--tiffany-blue); opacity: 1;">
+    <span class="num">03 / 09</span>
+    <span class="divider"></span>
+    <span>la propuesta</span>
+  </div>
+
+  <h2 class="reveal">Un contrato. Un partner.<br>5M personas alcanzadas.</h2>
+
+  <div class="equation reveal-stagger">
+    <div class="eq-item">
+      <div class="eq-number">1.65M</div>
+      <div class="eq-label">reach orgánico garantizado</div>
+    </div>
+    <div class="eq-sign">+</div>
+    <div class="eq-item">
+      <div class="eq-number">3.35M</div>
+      <div class="eq-label">reach con boost de pauta (opcional)</div>
+    </div>
+    <div class="eq-sign">=</div>
+    <div class="eq-item">
+      <div class="eq-number">5M</div>
+      <div class="eq-label">reach total anual</div>
+    </div>
+  </div>
+
+  <p class="propuesta-footer reveal">
+    Multiplicamos tu alcance 3x cuando activamos pauta sobre el contenido orgánico que ya performa. Tú decides cuándo.
+  </p>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="como-funciona" id="como-funciona">
+  <div class="section-meta">
+    <span class="num">04 / 09</span>
+    <span class="divider"></span>
+    <span>cómo operamos</span>
+  </div>
+
+  <h2 class="reveal">Así operamos tu marca,<br>todos los trimestres:</h2>
+
+  <div class="steps reveal-stagger">
+    <div class="step">
+      <div class="step-number">01</div>
+      <div class="step-icon-wrap"><svg class="step-icon"><use href="#icon-brief"/></svg></div>
+      <div class="step-content">
+        <h3>Brief</h3>
+        <p>Nos mandas el objetivo. Te respondemos con plan + proyección de reach en 72h.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number">02</div>
+      <div class="step-icon-wrap"><svg class="step-icon"><use href="#icon-matching"/></svg></div>
+      <div class="step-content">
+        <h3>Matching con data</h3>
+        <p>Nuestro equipo + plataforma (Discover, Search, Analyzer) selecciona los creadores correctos según performance histórico, no intuición.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number">03</div>
+      <div class="step-icon-wrap"><svg class="step-icon"><use href="#icon-execution"/></svg></div>
+      <div class="step-content">
+        <h3>Ejecución completa</h3>
+        <p>Negociamos, contratamos, coordinamos, publicamos. Pagamos a cada creador en su país, su moneda, con su factura. Tú recibes una sola factura mensual.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number">04</div>
+      <div class="step-icon-wrap"><svg class="step-icon"><use href="#icon-amplify"/></svg></div>
+      <div class="step-content">
+        <h3>Amplificación opcional</h3>
+        <p>Si quieres 3x reach, activamos pauta sobre los contenidos que ya están performando. No inventamos, amplificamos lo que funciona.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number">05</div>
+      <div class="step-icon-wrap"><svg class="step-icon"><use href="#icon-report"/></svg></div>
+      <div class="step-content">
+        <h3>Reporting ejecutivo</h3>
+        <p>Dashboard en vivo + reporte trimestral listo para board. Con benchmarks reales, no maquillados.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="como-funciona-footer reveal">
+    <svg><use href="#icon-clock"/></svg>
+    <span>Primera campaña live en 21 días. Garantizado.</span>
+  </div>
+</section>
+
+<!-- VALOR -->
+<section class="valor" id="valor">
+  <div class="section-meta">
+    <span class="num">05 / 09</span>
+    <span class="divider"></span>
+    <span>qué incluye</span>
+  </div>
+
+  <h2 class="reveal">Lo que obtienes en<br>tu Partnership anual:</h2>
+
+  <div class="value-stack reveal-stagger">
+    <div class="value-row">
+      <div class="value-desc"><strong>Reach orgánico garantizado</strong> — 1.65M anual, mix Lifestyle + Especializado flexible</div>
+      <div class="value-amount">$198,000</div>
+    </div>
+    <div class="value-row">
+      <div class="value-desc"><strong>Campañas ilimitadas</strong> — lanza cuando quieras, las veces que quieras</div>
+      <div class="value-amount">$60,000</div>
+    </div>
+    <div class="value-row">
+      <div class="value-desc"><strong>Amplificación con pauta</strong> — capacidad de 3x reach (hasta 5M total)</div>
+      <div class="value-amount">$24,000</div>
+    </div>
+    <div class="value-row">
+      <div class="value-desc"><strong>Plataforma completa</strong> — Discover, Real Lab Search, Analyzer, Dashboard</div>
+      <div class="value-amount">$18,000</div>
+    </div>
+    <div class="value-row">
+      <div class="value-desc"><strong>Payments cross-border</strong> — hasta $150K GMV/mes, 5 países</div>
+      <div class="value-amount">$36,000</div>
+    </div>
+    <div class="value-row">
+      <div class="value-desc"><strong>Equipo dedicado</strong> — Account Manager + Estratega + Analyst</div>
+      <div class="value-amount">$72,000</div>
+    </div>
+    <div class="value-row">
+      <div class="value-desc"><strong>Intelligence trimestral</strong> — benchmarks, competitive audit, insights</div>
+      <div class="value-amount">$18,000</div>
+    </div>
+    <div class="value-row">
+      <div class="value-desc"><strong>SLA garantizado</strong> — respuesta 24h, primera campaña en 21 días</div>
+      <div class="value-amount">Incluido</div>
+    </div>
+    <div class="value-row total">
+      <div class="value-desc">Valor total de mercado</div>
+      <div class="value-amount">$426,000</div>
+    </div>
+  </div>
+
+  <h3 class="pricing-title reveal">Tu inversión:</h3>
+
+  <div class="pricing-grid reveal-stagger">
+    <div class="pricing-card monthly">
+      <div class="pricing-type">Mes a mes</div>
+      <div class="pricing-amount">
+        <span class="currency">$</span>18,000<span class="period">/mes</span>
+      </div>
+      <div class="pricing-total">= $216,000 USD/año</div>
+      <ul class="pricing-features">
+        <li><svg class="check"><use href="#icon-check"/></svg>Sin compromiso anual</li>
+        <li><svg class="check"><use href="#icon-check"/></svg>Cancelas cuando quieras</li>
+        <li><svg class="check"><use href="#icon-check"/></svg>Precio estándar, sin bonuses</li>
+      </ul>
+    </div>
+
+    <div class="pricing-card annual">
+      <div class="pricing-badge">Recomendado</div>
+      <div class="pricing-type">Anual</div>
+      <div class="pricing-amount">
+        <span class="currency">$</span>15,000<span class="period">/mes</span>
+      </div>
+      <div class="pricing-total">= $180,000 USD/año</div>
+      <ul class="pricing-features">
+        <li><svg class="check"><use href="#icon-check"/></svg>Ahorras $36,000 anuales</li>
+        <li><svg class="check"><use href="#icon-check"/></svg>CPR lock por 24 meses</li>
+        <li><svg class="check"><use href="#icon-check"/></svg>4 bonuses incluidos ($50K+ valor)</li>
+        <li><svg class="check"><use href="#icon-check"/></svg>Prioridad en scouting</li>
+        <li><svg class="check"><use href="#icon-check"/></svg>Triple garantía activa</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="pricing-note reveal">
+    El 92% de nuestros clientes elige anual. No por el descuento. Porque el contrato anual desbloquea garantías y bonuses que el mensual no incluye.
+  </p>
+</section>
+
+<!-- BONUSES -->
+<section class="bonuses" id="bonuses">
+  <div class="grain-overlay"></div>
+  <div class="blob blob-1"></div>
+
+  <div class="section-meta" style="color: var(--tiffany-blue); opacity: 1;">
+    <span class="num">06 / 09</span>
+    <span class="divider"></span>
+    <span>solo contrato anual</span>
+  </div>
+
+  <h2 class="reveal">Contrato anual desbloquea<br><span class="highlight">4 cosas</span> que mensual no:</h2>
+
+  <div class="bonus-grid reveal-stagger">
+    <div class="bonus-card">
+      <div class="bonus-icon-wrap"><svg class="bonus-icon"><use href="#icon-audit"/></svg></div>
+      <div class="bonus-label">bonus 01</div>
+      <h3>Audit competitivo al kickoff</h3>
+      <p>Análisis de las últimas 50 campañas de tus 3 competidores principales. Recibes benchmarks reales antes de lanzar tu primera campaña.</p>
+      <div class="bonus-value">Valor: $8,000</div>
+    </div>
+
+    <div class="bonus-card">
+      <div class="bonus-icon-wrap"><svg class="bonus-icon"><use href="#icon-library"/></svg></div>
+      <div class="bonus-label">bonus 02</div>
+      <h3>Biblioteca pre-validada</h3>
+      <p>Acceso a 500 creadores que ya trabajaron con marcas como la tuya, con performance histórico documentado.</p>
+      <div class="bonus-value">Valor: $12,000</div>
+    </div>
+
+    <div class="bonus-card">
+      <div class="bonus-icon-wrap"><svg class="bonus-icon"><use href="#icon-lock"/></svg></div>
+      <div class="bonus-label">bonus 03</div>
+      <h3>Lock-in de CPR por 24 meses</h3>
+      <p>Si nuestros costos suben, los absorbemos. Tu CPR no se mueve durante la vigencia del contrato.</p>
+      <div class="bonus-value">Valor: $20,000+</div>
+    </div>
+
+    <div class="bonus-card">
+      <div class="bonus-icon-wrap"><svg class="bonus-icon"><use href="#icon-session"/></svg></div>
+      <div class="bonus-label">bonus 04</div>
+      <h3>Sesiones con fundadora</h3>
+      <p>4 sesiones anuales de 90 minutos con fundadora RealUp. Estrategia, no ejecución. Piensa en roadmap, no en campañas.</p>
+      <div class="bonus-value">Valor: $10,000</div>
+    </div>
+  </div>
+
+  <div class="bonus-total reveal">
+    <div class="bonus-total-inner">
+      Valor adicional del anual: <strong>$50,000+</strong>
+      <span class="small">Solo para contratos firmados este trimestre. Máximo 12 cupos Scale.</span>
+    </div>
+  </div>
+</section>
+
+<!-- GARANTIAS -->
+<section class="garantias" id="garantias">
+  <div class="blob blob-1"></div>
+
+  <div class="section-meta">
+    <span class="num">07 / 09</span>
+    <span class="divider"></span>
+    <span>triple garantía</span>
+  </div>
+
+  <h2 class="reveal">Triple garantía.</h2>
+  <p class="garantias-sub reveal">El riesgo es nuestro, no tuyo.</p>
+
+  <div class="garantias-grid reveal-stagger">
+    <div class="garantia-card">
+      <div class="garantia-shield"><svg><use href="#icon-shield-reach"/></svg></div>
+      <h3>Garantía de Reach</h3>
+      <p>Si no entregamos el reach anual pactado, lo reponemos en el siguiente ciclo sin costo adicional.</p>
+    </div>
+
+    <div class="garantia-card">
+      <div class="garantia-shield"><svg><use href="#icon-shield-speed"/></svg></div>
+      <h3>Garantía de Velocidad</h3>
+      <p>Primera campaña live en 21 días desde kickoff o el primer mes de platform fee es gratis.</p>
+    </div>
+
+    <div class="garantia-card">
+      <div class="garantia-shield"><svg><use href="#icon-shield-perf"/></svg></div>
+      <h3>Garantía de Performance</h3>
+      <p>Si tu CPR anual supera el benchmark pactado, devolvemos la diferencia.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF -->
+<section class="social-proof" id="social-proof">
+  <div class="grain-overlay"></div>
+  <div class="blob blob-1"></div>
+
+  <div class="section-meta" style="color: var(--tangerine); opacity: 1;">
+    <span class="num">08 / 09</span>
+    <span class="divider"></span>
+    <span>prueba social</span>
+  </div>
+
+  <h2 class="reveal">35 marcas enterprise<br>ya operan así con nosotros.</h2>
+
+  <div class="numbers-grid reveal-stagger">
+    <div class="big-number">
+      <div class="num">$5.5M</div>
+      <div class="label">USD ejecutados en 2026</div>
+      <div class="viz" style="color: var(--tiffany-blue);">
+        <div class="viz-bar" style="height: 30%;"></div>
+        <div class="viz-bar" style="height: 55%;"></div>
+        <div class="viz-bar" style="height: 70%;"></div>
+        <div class="viz-bar" style="height: 100%;"></div>
+      </div>
+    </div>
+    <div class="big-number">
+      <div class="num">200+</div>
+      <div class="label">campañas corridas en LATAM y US Hispanic</div>
+      <div class="viz" style="color: var(--pistachio);">
+        <div class="viz-bar" style="height: 40%;"></div>
+        <div class="viz-bar" style="height: 60%;"></div>
+        <div class="viz-bar" style="height: 85%;"></div>
+        <div class="viz-bar" style="height: 75%;"></div>
+        <div class="viz-bar" style="height: 100%;"></div>
+      </div>
+    </div>
+    <div class="big-number">
+      <div class="num">$0.09</div>
+      <div class="label">CPR promedio — 40% debajo del benchmark LATAM</div>
+      <div class="viz" style="color: var(--persian-pink);">
+        <div class="viz-bar" style="height: 100%; opacity: 0.3;"></div>
+        <div class="viz-bar" style="height: 85%; opacity: 0.4;"></div>
+        <div class="viz-bar" style="height: 70%; opacity: 0.5;"></div>
+        <div class="viz-bar" style="height: 60%;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="case-grid reveal-stagger">
+    <div class="case">
+      <div class="case-category">consumo masivo · 4 países latam</div>
+      <h3>Awareness de lanzamiento en 4 países LATAM</h3>
+      <div class="case-metrics">
+        <div class="metric"><span>reach orgánico</span>3.8M</div>
+        <div class="metric"><span>reach con pauta</span>11M</div>
+        <div class="metric"><span>cpr</span>$0.07</div>
+      </div>
+      <blockquote>
+        "Pasamos de gestionar 4 agencias a una sola conversación."
+        <cite>Head of Marketing</cite>
+      </blockquote>
+    </div>
+
+    <div class="case">
+      <div class="case-category">fintech regional · us hispanic</div>
+      <h3>Credibilidad en segmento especializado</h3>
+      <div class="case-metrics">
+        <div class="metric"><span>reach</span>1.8M</div>
+        <div class="metric"><span>engagement</span>4.2x</div>
+        <div class="metric"><span>vs benchmark</span>+320%</div>
+      </div>
+      <blockquote>
+        "El partnership anual nos ahorró 3 meses de operación al año."
+        <cite>CMO</cite>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="cta">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+
+  <div class="section-meta">
+    <span class="num">09 / 09</span>
+    <span class="divider"></span>
+    <span>siguiente paso</span>
+  </div>
+
+  <h2 class="reveal">¿Cómo<br><span class="highlight">seguimos?</span></h2>
+
+  <p class="cta-description reveal">
+    Agenda una sesión estratégica de 45 minutos. En ella te mostramos:
+  </p>
+
+  <ul class="cta-list reveal-stagger">
+    <li><span class="bullet"></span>Proyección específica de reach y CPR para tu categoría y mercados.</li>
+    <li><span class="bullet"></span>Cómo se vería tu Partnership personalizado.</li>
+    <li><span class="bullet"></span>Case study de una marca similar a la tuya con números reales.</li>
+  </ul>
+
+  <a href="#" class="cta-button reveal">
+    <span>Agendar sesión</span>
+    <span class="arrow-wrap"><svg width="20" height="20"><use href="#icon-arrow"/></svg></span>
+  </a>
+
+  <p class="cta-fine reveal">Sin presión de venta. Si no encaja, te lo decimos nosotros.</p>
+
+  <div class="cta-footer">
+    <div>
+      <div class="footer-brand">Real<span class="up">Up</span> Media</div>
+      <div style="opacity: 0.7;">Real Strategy. Real Growth. Real Acceleration.</div>
+    </div>
+    <div style="text-align: right;">
+      contacto@realupmedia.com<br>
+      realupmedia.com
+    </div>
+  </div>
+</section>
+
+<script>
+  const revealElements = document.querySelectorAll('.reveal, .reveal-stagger');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -80px 0px' });
+  revealElements.forEach(el => revealObserver.observe(el));
+
+  const sections = document.querySelectorAll('section');
+  const dots = document.querySelectorAll('.nav-dot');
+  const navDots = document.querySelector('.nav-dots');
+  const darkSections = ['hero', 'propuesta', 'bonuses', 'social-proof'];
+
+  const activeObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        dots.forEach(dot => {
+          dot.classList.toggle('active', dot.dataset.target === id);
+        });
+        if (darkSections.includes(id)) {
+          navDots.classList.remove('nav-dark');
+          navDots.classList.add('nav-light');
+        } else {
+          navDots.classList.remove('nav-light');
+          navDots.classList.add('nav-dark');
+        }
+      }
+    });
+  }, { threshold: 0.4 });
+  sections.forEach(section => activeObserver.observe(section));
+
+  dots.forEach(dot => {
+    dot.addEventListener('click', () => {
+      const target = document.getElementById(dot.dataset.target);
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  const progressBar = document.getElementById('progressBar');
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = (scrollTop / docHeight) * 100;
+    progressBar.style.width = progress + '%';
+  });
+</script>
+
+</body>
+</html>
